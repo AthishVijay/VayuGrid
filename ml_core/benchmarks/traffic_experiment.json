@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-08T17:57:03.031415+00:00",
+  "preset": "bengaluru",
+  "data_source": "kspcb_real_daily+cams_hourly_shape",
+  "learner": "LightGBM (same hyper-parameters as the benchmark)",
+  "seeds": 3,
+  "num_folds": 11,
+  "scored_folds": [
+    "blr_hebbal",
+    "blr_jayanagar",
+    "blr_jigani",
+    "blr_kasturinagar",
+    "blr_mysore_road",
+    "blr_nimhans",
+    "blr_peenya_nttf",
+    "blr_rvce",
+    "blr_silk_board"
+  ],
+  "unscored_folds": [
+    "blr_city_railway",
+    "blr_saneguravahalli"
+  ],
+  "eval_days_metric": "daily AQI vs real KSPCB (LOSO)",
+  "configs": [
+    {
+      "id": "base",
+      "name": "Baseline features",
+      "extra_features": [],
+      "rmse": 25.899,
+      "mae": 21.05,
+      "category_acc": 0.4764,
+      "per_fold_rmse": {
+        "blr_hebbal": 35.34,
+        "blr_jayanagar": 17.61,
+        "blr_jigani": 16.53,
+        "blr_kasturinagar": 25.58,
+        "blr_mysore_road": 19.15,
+        "blr_nimhans": 11.51,
+        "blr_peenya_nttf": 23.7,
+        "blr_rvce": 36.16,
+        "blr_silk_board": 33.52
+      }
+    },
+    {
+      "id": "road",
+      "name": "+ major-road proximity (static)",
+      "extra_features": [
+        "d_major_km",
+        "major_km_500m"
+      ],
+      "rmse": 27.647,
+      "mae": 22.966,
+      "category_acc": 0.424,
+      "per_fold_rmse": {
+        "blr_hebbal": 41.4,
+        "blr_jayanagar": 12.56,
+        "blr_jigani": 19.7,
+        "blr_kasturinagar": 28.68,
+        "blr_mysore_road": 18.19,
+        "blr_nimhans": 23.99,
+        "blr_peenya_nttf": 24.38,
+        "blr_rvce": 35.45,
+        "blr_silk_board": 30.69
+      },
+      "delta_rmse": 1.748,
+      "ci95": [
+        -1.069,
+        4.694
+      ],
+      "verdict": "no detectable effect (CI includes 0)",
+      "folds_improved": 4,
+      "folds": 9
+    },
+    {
+      "id": "road_peak",
+      "name": "+ proximity + assumed rush-hour terms",
+      "extra_features": [
+        "d_major_km",
+        "major_km_500m",
+        "peak",
+        "peak_x_proximity"
+      ],
+      "rmse": 26.862,
+      "mae": 22.304,
+      "category_acc": 0.418,
+      "per_fold_rmse": {
+        "blr_hebbal": 38.0,
+        "blr_jayanagar": 12.84,
+        "blr_jigani": 20.43,
+        "blr_kasturinagar": 27.52,
+        "blr_mysore_road": 18.35,
+        "blr_nimhans": 21.24,
+        "blr_peenya_nttf": 24.25,
+        "blr_rvce": 36.47,
+        "blr_silk_board": 30.37
+      },
+      "delta_rmse": 0.963,
+      "ci95": [
+        -1.08,
+        3.194
+      ],
+      "verdict": "no detectable effect (CI includes 0)",
+      "folds_improved": 3,
+      "folds": 9
+    }
+  ],
+  "station_proxies": {
+    "blr_city_railway": {
+      "d_major_km": 0.043,
+      "major_km_500m": 13.5
+    },
+    "blr_hebbal": {
+      "d_major_km": 0.045,
+      "major_km_500m": 2.65
+    },
+    "blr_jayanagar": {
+      "d_major_km": 0.418,
+      "major_km_500m": 1.775
+    },
+    "blr_jigani": {
+      "d_major_km": 0.617,
+      "major_km_500m": 0.0
+    },
+    "blr_kasturinagar": {
+      "d_major_km": 0.056,
+      "major_km_500m": 2.8
+    },
+    "blr_mysore_road": {
+      "d_major_km": 0.402,
+      "major_km_500m": 1.425
+    },
+    "blr_nimhans": {
+      "d_major_km": 0.101,
+      "major_km_500m": 3.275
+    },
+    "blr_peenya_nttf": {
+      "d_major_km": 1.029,
+      "major_km_500m": 0.0
+    },
+    "blr_rvce": {
+      "d_major_km": 0.074,
+      "major_km_500m": 3.025
+    },
+    "blr_saneguravahalli": {
+      "d_major_km": 0.785,
+      "major_km_500m": 0.0
+    },
+    "blr_silk_board": {
+      "d_major_km": 0.002,
+      "major_km_500m": 15.05
+    }
+  },
+  "assumptions": {
+    "traffic_measured": false,
+    "peak_windows_ist": [
+      [
+        8.5,
+        11.0
+      ],
+      [
+        17.5,
+        21.0
+      ]
+    ],
+    "peak_days": "Mon\u2013Fri",
+    "proximity_scale_m": 200.0,
+    "major_road_classes": [
+      "trunk",
+      "primary"
+    ],
+    "notes": [
+      "Proxies from OSM road geometry and assumed rush hours. No traffic counts or speeds are used.",
+      "11 stations, so effects of a few AQI points are hard to detect.",
+      "The hourly target shape comes from CAMS, so a rush-hour diurnal effect cannot be validated. Only daily scores are used.",
+      "The served GNN checkpoint is unchanged. Its existing `traffic` input is a separate assumed profile."
+    ]
+  },
+  "elapsed_seconds": 120.5
+}

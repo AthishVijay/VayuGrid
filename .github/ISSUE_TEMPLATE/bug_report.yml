@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is broken or gives wrong numbers
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ./scripts/dev.sh
+        2. Open the Live Map, select …
+    validations:
+      required: true
+  - type: textarea
+    id: health
+    attributes:
+      label: /health output
+      description: Paste the JSON from http://127.0.0.1:8000/health (it shows model mode and data freshness).
+      render: json
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: OS, Python version, browser

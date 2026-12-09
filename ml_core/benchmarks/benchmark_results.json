@@ -1,0 +1,2523 @@
+{
+  "generated_at": "2026-12-04T18:18:46.000897+00:00",
+  "preset": "bengaluru",
+  "data_source": "kspcb_real_daily+cams_hourly_shape",
+  "num_folds": 11,
+  "held_out_stations": [
+    "blr_city_railway",
+    "blr_hebbal",
+    "blr_jayanagar",
+    "blr_jigani",
+    "blr_kasturinagar",
+    "blr_mysore_road",
+    "blr_nimhans",
+    "blr_peenya_nttf",
+    "blr_rvce",
+    "blr_saneguravahalli",
+    "blr_silk_board"
+  ],
+  "eval_hours": 1168,
+  "train_hours": 13983,
+  "primary_target": "aqi",
+  "primary_metric": "daily_real",
+  "interim": false,
+  "models_run": [
+    "persistence",
+    "idw",
+    "kriging",
+    "rf",
+    "xgb",
+    "lgbm",
+    "lstm",
+    "gru",
+    "transformer",
+    "gcn",
+    "stgcn",
+    "ours",
+    "ensemble"
+  ],
+  "protocol": "Leave-one-station-out over the real KSPCB stations; the held-out station is excluded from model inputs and loss. Train on the first 80% of 2 years of hours, test on the last 20%. Primary score: predicted daily means vs REAL KSPCB daily measurements (Indian NAQI). Hourly scores compare with an observation-calibrated hourly series (real daily level \u00d7 CAMS intra-day shape), so they are indicative only.",
+  "elapsed_seconds": 917.1,
+  "models": [
+    {
+      "id": "persistence",
+      "model": "Persistence (nearest station)",
+      "family": "Reference",
+      "notes": "Value of the nearest training station right now",
+      "rmse": 36.9902,
+      "mae": 29.1081,
+      "r2": -0.9796,
+      "mape": 50.9893,
+      "bias": -4.3401,
+      "pearson_r": 0.0361,
+      "category_acc": 0.4155,
+      "hourly_rmse": 42.1736,
+      "hourly_r2": -0.2238,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 20.7159,
+          "mae": 16.2587,
+          "r2": -1.5867,
+          "mape": 81.6501,
+          "bias": -1.8392,
+          "pearson_r": -0.262
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 38.4403,
+          "mae": 28.8072,
+          "r2": -0.9284,
+          "mape": 48.669,
+          "bias": -6.6109,
+          "pearson_r": 0.0699
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 12.642,
+          "mae": 9.2444,
+          "r2": -1.1109,
+          "mape": 55.4921,
+          "bias": -1.7094,
+          "pearson_r": -0.0139
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 36.9902,
+          "mae": 29.1081,
+          "r2": -0.9796,
+          "mape": 50.9893,
+          "bias": -4.3401,
+          "pearson_r": 0.0361,
+          "category_acc": 0.4155,
+          "within_one_category": 0.9425
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 22.2965,
+          "mae": 16.1805,
+          "r2": -0.7031,
+          "mape": 77.0722,
+          "bias": -1.7044,
+          "pearson_r": 0.1444
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 41.6012,
+          "mae": 28.8921,
+          "r2": -0.14,
+          "mape": 49.6031,
+          "bias": -6.5383,
+          "pearson_r": 0.4207
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 16.1419,
+          "mae": 9.3321,
+          "r2": 0.081,
+          "mape": 54.2975,
+          "bias": -1.6641,
+          "pearson_r": 0.5338
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 42.1736,
+          "mae": 29.7648,
+          "r2": -0.2238,
+          "mape": 51.1007,
+          "bias": -3.9779,
+          "pearson_r": 0.389,
+          "category_acc": 0.5061,
+          "within_one_category": 0.9411
+        }
+      },
+      "seconds": 0.0,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 40.5359,
+          "mae": 36.1121,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 12.3022,
+          "mae": 8.8934,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 45.2688,
+          "mae": 36.4726,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 38.7315,
+          "mae": 36.5928,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 29.2136,
+          "mae": 24.3826,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 12.5764,
+          "mae": 8.7856,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 14.5355,
+          "mae": 11.6941,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 36.6376,
+          "mae": 32.2262,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 59.404,
+          "mae": 53.5531,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "idw",
+      "model": "IDW (Inverse Distance Weighting)",
+      "family": "Spatial interpolation",
+      "notes": "Distance-only interpolation (p=2) of training stations",
+      "rmse": 28.262,
+      "mae": 22.2278,
+      "r2": -0.1556,
+      "mape": 40.9171,
+      "bias": -2.3262,
+      "pearson_r": 0.1619,
+      "category_acc": 0.4953,
+      "hourly_rmse": 31.7473,
+      "hourly_r2": 0.3065,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.8593,
+          "mae": 11.4517,
+          "r2": -0.3309,
+          "mape": 55.489,
+          "bias": -1.8501,
+          "pearson_r": 0.0138
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 29.7969,
+          "mae": 22.6874,
+          "r2": -0.1587,
+          "mape": 41.0092,
+          "bias": -3.1048,
+          "pearson_r": 0.1501
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 9.4811,
+          "mae": 7.1136,
+          "r2": -0.1873,
+          "mape": 42.0771,
+          "bias": -1.3585,
+          "pearson_r": 0.0804
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 28.262,
+          "mae": 22.2278,
+          "r2": -0.1556,
+          "mape": 40.9171,
+          "bias": -2.3262,
+          "pearson_r": 0.1619,
+          "category_acc": 0.4953,
+          "within_one_category": 0.9777
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 16.0521,
+          "mae": 11.4293,
+          "r2": 0.1173,
+          "mape": 52.5259,
+          "bias": -1.7154,
+          "pearson_r": 0.4443
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 32.461,
+          "mae": 22.814,
+          "r2": 0.3059,
+          "mape": 41.7329,
+          "bias": -3.0322,
+          "pearson_r": 0.58
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 12.0879,
+          "mae": 7.2099,
+          "r2": 0.4846,
+          "mape": 40.7338,
+          "bias": -1.3133,
+          "pearson_r": 0.7042
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 31.7473,
+          "mae": 22.3401,
+          "r2": 0.3065,
+          "mape": 39.5841,
+          "bias": -3.3804,
+          "pearson_r": 0.5798,
+          "category_acc": 0.5909,
+          "within_one_category": 0.978
+        }
+      },
+      "seconds": 0.0,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 28.833,
+          "mae": 27.0824,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 17.6839,
+          "mae": 15.1157,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 16.1814,
+          "mae": 11.9026,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 21.1556,
+          "mae": 17.66,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 18.098,
+          "mae": 15.7653,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 21.7523,
+          "mae": 18.9093,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 8.22,
+          "mae": 6.3038,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 31.634,
+          "mae": 27.2339,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 54.2673,
+          "mae": 48.4349,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "kriging",
+      "model": "Ordinary Kriging (PyKrige)",
+      "family": "Spatial interpolation",
+      "notes": "Spherical-variogram geostatistics, refit every hour",
+      "rmse": 26.9268,
+      "mae": 21.4297,
+      "r2": -0.049,
+      "mape": 41.4885,
+      "bias": 0.1927,
+      "pearson_r": 0.2122,
+      "category_acc": 0.5348,
+      "hourly_rmse": 30.4303,
+      "hourly_r2": 0.3629,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.3077,
+          "mae": 11.1853,
+          "r2": -0.2339,
+          "mape": 57.1128,
+          "bias": -0.3774,
+          "pearson_r": 0.0442
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 28.4297,
+          "mae": 21.7399,
+          "r2": -0.0548,
+          "mape": 41.369,
+          "bias": -0.1623,
+          "pearson_r": 0.1981
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 9.0698,
+          "mae": 6.7266,
+          "r2": -0.0865,
+          "mape": 41.8179,
+          "bias": -0.4682,
+          "pearson_r": 0.1104
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 26.9268,
+          "mae": 21.4297,
+          "r2": -0.049,
+          "mape": 41.4885,
+          "bias": 0.1927,
+          "pearson_r": 0.2122,
+          "category_acc": 0.5348,
+          "within_one_category": 0.9906
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.5394,
+          "mae": 11.2038,
+          "r2": 0.1727,
+          "mape": 54.128,
+          "bias": -0.2427,
+          "pearson_r": 0.4783
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 31.1626,
+          "mae": 21.9201,
+          "r2": 0.3604,
+          "mape": 42.2484,
+          "bias": -0.0897,
+          "pearson_r": 0.6133
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 11.6825,
+          "mae": 6.9339,
+          "r2": 0.5186,
+          "mape": 40.4854,
+          "bias": -0.423,
+          "pearson_r": 0.7235
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 30.4303,
+          "mae": 21.5221,
+          "r2": 0.3629,
+          "mape": 40.0869,
+          "bias": -0.8881,
+          "pearson_r": 0.6127,
+          "category_acc": 0.5961,
+          "within_one_category": 0.9827
+        }
+      },
+      "seconds": 253.2,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 31.6227,
+          "mae": 29.8976,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 18.9562,
+          "mae": 16.693,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 14.7204,
+          "mae": 10.7632,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 18.959,
+          "mae": 15.5322,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 19.6176,
+          "mae": 17.0556,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 22.4442,
+          "mae": 19.7103,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 10.0668,
+          "mae": 8.0119,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 27.0883,
+          "mae": 22.4941,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 49.4033,
+          "mae": 43.3348,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "rf",
+      "model": "Random Forest",
+      "family": "Machine learning",
+      "notes": "200 trees \u00b7 IDW prior + lags + meteorology + CAMS + road features",
+      "rmse": 26.4072,
+      "mae": 21.2267,
+      "r2": -0.0089,
+      "mape": 41.0345,
+      "bias": -2.84,
+      "pearson_r": 0.3054,
+      "category_acc": 0.4798,
+      "hourly_rmse": 31.0175,
+      "hourly_r2": 0.338,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.7002,
+          "mae": 11.3,
+          "r2": -0.3025,
+          "mape": 58.695,
+          "bias": -0.6136,
+          "pearson_r": 0.0254
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 28.3314,
+          "mae": 22.08,
+          "r2": -0.0475,
+          "mape": 41.4341,
+          "bias": -4.5125,
+          "pearson_r": 0.2774
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 12.8808,
+          "mae": 9.9282,
+          "r2": -1.1914,
+          "mape": 65.4281,
+          "bias": 0.3279,
+          "pearson_r": -0.3312
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 26.4072,
+          "mae": 21.2267,
+          "r2": -0.0089,
+          "mape": 41.0345,
+          "bias": -2.84,
+          "pearson_r": 0.3054,
+          "category_acc": 0.4798,
+          "within_one_category": 0.9966
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.8343,
+          "mae": 11.4593,
+          "r2": 0.141,
+          "mape": 56.793,
+          "bias": -0.4789,
+          "pearson_r": 0.4438
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 31.7938,
+          "mae": 22.9251,
+          "r2": 0.3342,
+          "mape": 44.5379,
+          "bias": -4.44,
+          "pearson_r": 0.5938
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 15.8332,
+          "mae": 10.1503,
+          "r2": 0.1158,
+          "mape": 63.5281,
+          "bias": 0.3731,
+          "pearson_r": 0.4838
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 31.0175,
+          "mae": 22.2851,
+          "r2": 0.338,
+          "mape": 42.3439,
+          "bias": -3.4966,
+          "pearson_r": 0.5928,
+          "category_acc": 0.5943,
+          "within_one_category": 0.981
+        }
+      },
+      "seconds": 62.2,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 37.1829,
+          "mae": 35.6059,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 13.6778,
+          "mae": 11.6155,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 13.3789,
+          "mae": 10.4187,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 30.8497,
+          "mae": 28.2141,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 15.6934,
+          "mae": 12.9908,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 16.9049,
+          "mae": 14.1786,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 18.6579,
+          "mae": 16.2246,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 34.8023,
+          "mae": 30.5906,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 35.1806,
+          "mae": 27.7742,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "xgb",
+      "model": "XGBoost",
+      "family": "Machine learning",
+      "notes": "Gradient-boosted trees on the same tabular features",
+      "rmse": 25.6013,
+      "mae": 20.5826,
+      "r2": 0.0517,
+      "mape": 40.2339,
+      "bias": -1.8597,
+      "pearson_r": 0.3576,
+      "category_acc": 0.5142,
+      "hourly_rmse": 30.614,
+      "hourly_r2": 0.3552,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.6148,
+          "mae": 11.1798,
+          "r2": -0.2874,
+          "mape": 58.5826,
+          "bias": -0.0291,
+          "pearson_r": 0.0538
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 28.1218,
+          "mae": 21.8627,
+          "r2": -0.0321,
+          "mape": 41.2747,
+          "bias": -4.3729,
+          "pearson_r": 0.3072
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 14.0984,
+          "mae": 11.0262,
+          "r2": -1.6253,
+          "mape": 75.1695,
+          "bias": 0.5311,
+          "pearson_r": -0.4111
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 25.6013,
+          "mae": 20.5826,
+          "r2": 0.0517,
+          "mape": 40.2339,
+          "bias": -1.8597,
+          "pearson_r": 0.3576,
+          "category_acc": 0.5142,
+          "within_one_category": 0.9974
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.9772,
+          "mae": 11.4446,
+          "r2": 0.1255,
+          "mape": 57.026,
+          "bias": 0.1056,
+          "pearson_r": 0.4475
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 32.0284,
+          "mae": 23.096,
+          "r2": 0.3243,
+          "mape": 45.0205,
+          "bias": -4.3003,
+          "pearson_r": 0.5887
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 17.1944,
+          "mae": 11.2828,
+          "r2": -0.0428,
+          "mape": 71.0488,
+          "bias": 0.5763,
+          "pearson_r": 0.4304
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 30.614,
+          "mae": 21.8845,
+          "r2": 0.3552,
+          "mape": 42.2053,
+          "bias": -1.8968,
+          "pearson_r": 0.6027,
+          "category_acc": 0.592,
+          "within_one_category": 0.9862
+        }
+      },
+      "seconds": 18.2,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 36.7,
+          "mae": 34.9186,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 14.0206,
+          "mae": 11.6391,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 16.4992,
+          "mae": 13.5488,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 25.2077,
+          "mae": 22.4661,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 22.6544,
+          "mae": 20.4952,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 10.6058,
+          "mae": 8.2638,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 9.5892,
+          "mae": 8.2341,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 34.6976,
+          "mae": 30.5133,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 33.5204,
+          "mae": 26.2631,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "lgbm",
+      "model": "LightGBM",
+      "family": "Machine learning",
+      "notes": "Leaf-wise gradient boosting on the same tabular features",
+      "rmse": 25.4483,
+      "mae": 20.7075,
+      "r2": 0.063,
+      "mape": 40.044,
+      "bias": -3.5328,
+      "pearson_r": 0.3721,
+      "category_acc": 0.4678,
+      "hourly_rmse": 30.2907,
+      "hourly_r2": 0.3687,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.7417,
+          "mae": 11.2585,
+          "r2": -0.3099,
+          "mape": 59.7249,
+          "bias": -0.1978,
+          "pearson_r": 0.0371
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 27.6316,
+          "mae": 21.8467,
+          "r2": 0.0036,
+          "mape": 40.9589,
+          "bias": -5.4306,
+          "pearson_r": 0.335
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 13.2657,
+          "mae": 10.3546,
+          "r2": -1.3243,
+          "mape": 69.3934,
+          "bias": 0.46,
+          "pearson_r": -0.3338
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 25.4483,
+          "mae": 20.7075,
+          "r2": 0.063,
+          "mape": 40.044,
+          "bias": -3.5328,
+          "pearson_r": 0.3721,
+          "category_acc": 0.4678,
+          "within_one_category": 0.9957
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.9728,
+          "mae": 11.3683,
+          "r2": 0.126,
+          "mape": 57.0838,
+          "bias": -0.063,
+          "pearson_r": 0.4387
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 31.3701,
+          "mae": 22.7269,
+          "r2": 0.3518,
+          "mape": 44.1636,
+          "bias": -5.358,
+          "pearson_r": 0.6117
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 16.3501,
+          "mae": 10.577,
+          "r2": 0.0571,
+          "mape": 66.1359,
+          "bias": 0.5052,
+          "pearson_r": 0.4674
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 30.2907,
+          "mae": 21.687,
+          "r2": 0.3687,
+          "mape": 41.4019,
+          "bias": -3.8148,
+          "pearson_r": 0.6175,
+          "category_acc": 0.5868,
+          "within_one_category": 0.9867
+        }
+      },
+      "seconds": 14.1,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 34.6326,
+          "mae": 32.8762,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 15.86,
+          "mae": 13.3863,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 18.4625,
+          "mae": 15.3086,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 25.8144,
+          "mae": 22.9294,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 19.0929,
+          "mae": 16.8727,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 11.0474,
+          "mae": 8.4215,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 23.6631,
+          "mae": 21.7998,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 34.4966,
+          "mae": 30.2731,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 33.0239,
+          "mae": 25.8939,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "lstm",
+      "model": "LSTM (Temporal-only)",
+      "family": "Deep learning",
+      "notes": "12-h sequence of local IDW/CAMS/meteorology, no road graph",
+      "rmse": 28.5777,
+      "mae": 22.8914,
+      "r2": -0.1816,
+      "mape": 45.0253,
+      "bias": -1.7997,
+      "pearson_r": 0.033,
+      "category_acc": 0.4704,
+      "hourly_rmse": 33.275,
+      "hourly_r2": 0.2382,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.1343,
+          "mae": 11.1168,
+          "r2": -0.2042,
+          "mape": 56.3155,
+          "bias": -0.8217,
+          "pearson_r": -0.0152
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 29.8249,
+          "mae": 22.7519,
+          "r2": -0.1609,
+          "mape": 43.8572,
+          "bias": -2.0947,
+          "pearson_r": 0.0295
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 10.0244,
+          "mae": 7.2721,
+          "r2": -0.3272,
+          "mape": 43.9358,
+          "bias": -1.7903,
+          "pearson_r": -0.4098
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 28.5777,
+          "mae": 22.8914,
+          "r2": -0.1816,
+          "mape": 45.0253,
+          "bias": -1.7997,
+          "pearson_r": 0.033,
+          "category_acc": 0.4704,
+          "within_one_category": 0.994
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.5126,
+          "mae": 11.3526,
+          "r2": 0.1756,
+          "mape": 55.8394,
+          "bias": -0.687,
+          "pearson_r": 0.4407
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 33.6274,
+          "mae": 23.9972,
+          "r2": 0.2552,
+          "mape": 50.7782,
+          "bias": -2.0222,
+          "pearson_r": 0.5127
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 13.2604,
+          "mae": 8.0085,
+          "r2": 0.3798,
+          "mape": 43.6568,
+          "bias": -1.745,
+          "pearson_r": 0.6294
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 33.275,
+          "mae": 23.9396,
+          "r2": 0.2382,
+          "mape": 48.2025,
+          "bias": -2.85,
+          "pearson_r": 0.4995,
+          "category_acc": 0.5517,
+          "within_one_category": 0.9769
+        }
+      },
+      "seconds": 15.6,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 31.3283,
+          "mae": 30.113,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 28.3802,
+          "mae": 24.5343,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 12.2117,
+          "mae": 9.417,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 20.4382,
+          "mae": 18.5733,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 14.732,
+          "mae": 11.317,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 24.0461,
+          "mae": 20.5019,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 18.7304,
+          "mae": 16.7518,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 33.801,
+          "mae": 28.9539,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 48.8173,
+          "mae": 41.6994,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "gru",
+      "model": "GRU (Temporal-only)",
+      "family": "Deep learning",
+      "notes": "Gated recurrent unit on the same sequences",
+      "rmse": 28.9822,
+      "mae": 23.3624,
+      "r2": -0.2152,
+      "mape": 46.5149,
+      "bias": -0.6304,
+      "pearson_r": -0.0098,
+      "category_acc": 0.4584,
+      "hourly_rmse": 33.4321,
+      "hourly_r2": 0.231,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.014,
+          "mae": 11.0035,
+          "r2": -0.1837,
+          "mape": 57.4752,
+          "bias": -0.2895,
+          "pearson_r": -0.0071
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 30.1338,
+          "mae": 23.135,
+          "r2": -0.185,
+          "mape": 45.0739,
+          "bias": -1.3767,
+          "pearson_r": 0.0068
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 9.7289,
+          "mae": 7.0499,
+          "r2": -0.2501,
+          "mape": 42.2901,
+          "bias": -1.743,
+          "pearson_r": -0.3537
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 28.9822,
+          "mae": 23.3624,
+          "r2": -0.2152,
+          "mape": 46.5149,
+          "bias": -0.6304,
+          "pearson_r": -0.0098,
+          "category_acc": 0.4584,
+          "within_one_category": 0.9863
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.3806,
+          "mae": 11.2014,
+          "r2": 0.1896,
+          "mape": 56.3735,
+          "bias": -0.1548,
+          "pearson_r": 0.4512
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 33.8854,
+          "mae": 24.2419,
+          "r2": 0.2437,
+          "mape": 51.9268,
+          "bias": -1.3041,
+          "pearson_r": 0.5
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 12.8056,
+          "mae": 7.6424,
+          "r2": 0.4216,
+          "mape": 41.2705,
+          "bias": -1.6978,
+          "pearson_r": 0.6642
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 33.4321,
+          "mae": 24.2007,
+          "r2": 0.231,
+          "mape": 49.4884,
+          "bias": -1.6773,
+          "pearson_r": 0.4887,
+          "category_acc": 0.545,
+          "within_one_category": 0.9789
+        }
+      },
+      "seconds": 32.6,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 33.1257,
+          "mae": 31.9665,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 25.5516,
+          "mae": 22.4194,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 12.2643,
+          "mae": 9.4292,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 19.2244,
+          "mae": 17.014,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 16.9293,
+          "mae": 13.9664,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 27.2246,
+          "mae": 24.3661,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 13.1241,
+          "mae": 10.7393,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 31.4925,
+          "mae": 26.6797,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 51.3083,
+          "mae": 44.7475,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "model": "Transformer (Temporal-only)",
+      "family": "Deep learning",
+      "notes": "Self-attention over the 12-h sequence, no road graph",
+      "rmse": 30.616,
+      "mae": 24.8101,
+      "r2": -0.3561,
+      "mape": 47.9029,
+      "bias": -2.8135,
+      "pearson_r": -0.0636,
+      "category_acc": 0.4172,
+      "hourly_rmse": 35.1733,
+      "hourly_r2": 0.1488,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.6098,
+          "mae": 11.586,
+          "r2": -0.2865,
+          "mape": 58.8301,
+          "bias": -0.9508,
+          "pearson_r": -0.0876
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 31.5254,
+          "mae": 24.3851,
+          "r2": -0.297,
+          "mape": 46.1278,
+          "bias": -3.584,
+          "pearson_r": -0.036
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 9.9497,
+          "mae": 7.2936,
+          "r2": -0.3075,
+          "mape": 43.0493,
+          "bias": -1.9737,
+          "pearson_r": -0.3206
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 30.616,
+          "mae": 24.8101,
+          "r2": -0.3561,
+          "mape": 47.9029,
+          "bias": -2.8135,
+          "pearson_r": -0.0636,
+          "category_acc": 0.4172,
+          "within_one_category": 0.9871
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 16.0723,
+          "mae": 11.8405,
+          "r2": 0.115,
+          "mape": 58.2963,
+          "bias": -0.8161,
+          "pearson_r": 0.3952
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 35.5701,
+          "mae": 25.322,
+          "r2": 0.1666,
+          "mape": 50.6739,
+          "bias": -3.5115,
+          "pearson_r": 0.4543
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 13.1009,
+          "mae": 7.8612,
+          "r2": 0.3946,
+          "mape": 42.9486,
+          "bias": -1.9285,
+          "pearson_r": 0.6426
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 35.1733,
+          "mae": 25.3778,
+          "r2": 0.1488,
+          "mape": 48.8765,
+          "bias": -3.9927,
+          "pearson_r": 0.4414,
+          "category_acc": 0.5368,
+          "within_one_category": 0.9673
+        }
+      },
+      "seconds": 140.1,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 28.8383,
+          "mae": 27.6835,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 23.3329,
+          "mae": 20.4238,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 14.2997,
+          "mae": 11.1371,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 24.3256,
+          "mae": 22.2915,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 13.489,
+          "mae": 10.5789,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 37.6687,
+          "mae": 33.5825,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 17.0336,
+          "mae": 15.111,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 35.6963,
+          "mae": 30.9237,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 51.1065,
+          "mae": 44.2122,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "gcn",
+      "model": "Static GCN",
+      "family": "Graph neural network",
+      "notes": "2-layer GCNConv on one snapshot; no wind, temporal model or physics",
+      "rmse": 30.0302,
+      "mae": 24.7825,
+      "r2": -0.3047,
+      "mape": 46.4916,
+      "bias": -3.8724,
+      "pearson_r": 0.0754,
+      "category_acc": 0.4094,
+      "hourly_rmse": 34.2237,
+      "hourly_r2": 0.1941,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 17.0722,
+          "mae": 13.9552,
+          "r2": -0.7568,
+          "mape": 73.8397,
+          "bias": 0.7211,
+          "pearson_r": -0.2642
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 31.3859,
+          "mae": 24.9732,
+          "r2": -0.2856,
+          "mape": 45.7029,
+          "bias": -5.9095,
+          "pearson_r": 0.0927
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 11.6658,
+          "mae": 9.3048,
+          "r2": -0.7975,
+          "mape": 57.6239,
+          "bias": -1.2672,
+          "pearson_r": -0.2316
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 30.0302,
+          "mae": 24.7825,
+          "r2": -0.3047,
+          "mape": 46.4916,
+          "bias": -3.8724,
+          "pearson_r": 0.0754,
+          "category_acc": 0.4094,
+          "within_one_category": 0.988
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 18.4065,
+          "mae": 14.3589,
+          "r2": -0.1607,
+          "mape": 74.2639,
+          "bias": 0.8558,
+          "pearson_r": 0.2286
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 34.8881,
+          "mae": 25.6395,
+          "r2": 0.1983,
+          "mape": 49.5744,
+          "bias": -5.8369,
+          "pearson_r": 0.4985
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 14.3065,
+          "mae": 9.7687,
+          "r2": 0.2781,
+          "mape": 57.771,
+          "bias": -1.222,
+          "pearson_r": 0.5574
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 34.2237,
+          "mae": 25.5667,
+          "r2": 0.1941,
+          "mape": 48.4315,
+          "bias": -4.7205,
+          "pearson_r": 0.4887,
+          "category_acc": 0.5369,
+          "within_one_category": 0.9727
+        }
+      },
+      "seconds": 124.4,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 31.5625,
+          "mae": 29.7988,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 22.1531,
+          "mae": 19.1981,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 15.2554,
+          "mae": 12.0851,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 35.3149,
+          "mae": 32.5754,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 13.56,
+          "mae": 11.3106,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 28.0234,
+          "mae": 26.3261,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 10.808,
+          "mae": 8.7367,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 34.6789,
+          "mae": 30.4676,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 47.4764,
+          "mae": 39.9889,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "stgcn",
+      "model": "ST-GCN (GCN + GRU)",
+      "family": "Graph neural network",
+      "notes": "GCNConv per hour \u2192 GRU per node; no wind edges or physics",
+      "rmse": 30.9042,
+      "mae": 25.9078,
+      "r2": -0.3818,
+      "mape": 49.3635,
+      "bias": 0.2503,
+      "pearson_r": 0.0691,
+      "category_acc": 0.4103,
+      "hourly_rmse": 34.7376,
+      "hourly_r2": 0.1697,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 16.8113,
+          "mae": 13.9318,
+          "r2": -0.7035,
+          "mape": 75.5013,
+          "bias": 1.0975,
+          "pearson_r": -0.2257
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 32.0417,
+          "mae": 25.795,
+          "r2": -0.3399,
+          "mape": 48.0031,
+          "bias": -1.5977,
+          "pearson_r": 0.0856
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 11.8969,
+          "mae": 9.1215,
+          "r2": -0.8694,
+          "mape": 56.3323,
+          "bias": -1.2401,
+          "pearson_r": -0.2547
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 30.9042,
+          "mae": 25.9078,
+          "r2": -0.3818,
+          "mape": 49.3635,
+          "bias": 0.2503,
+          "pearson_r": 0.0691,
+          "category_acc": 0.4103,
+          "within_one_category": 0.9854
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 18.1646,
+          "mae": 14.3801,
+          "r2": -0.1304,
+          "mape": 76.384,
+          "bias": 1.2322,
+          "pearson_r": 0.2375
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 35.5843,
+          "mae": 26.6449,
+          "r2": 0.1659,
+          "mape": 53.1089,
+          "bias": -1.5252,
+          "pearson_r": 0.4822
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 14.868,
+          "mae": 9.9529,
+          "r2": 0.2203,
+          "mape": 58.2845,
+          "bias": -1.1949,
+          "pearson_r": 0.5008
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 34.7376,
+          "mae": 26.5549,
+          "r2": 0.1697,
+          "mape": 51.8568,
+          "bias": -0.9215,
+          "pearson_r": 0.4732,
+          "category_acc": 0.5102,
+          "within_one_category": 0.971
+        }
+      },
+      "seconds": 185.5,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 30.5223,
+          "mae": 28.8215,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 30.346,
+          "mae": 27.7984,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 16.1532,
+          "mae": 11.8372,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 31.8856,
+          "mae": 29.2458,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 13.9234,
+          "mae": 11.5966,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 32.2989,
+          "mae": 30.6201,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 12.4272,
+          "mae": 10.5629,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 34.3508,
+          "mae": 29.8806,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 47.6814,
+          "mae": 40.8019,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "ours",
+      "model": "Ours (WindAwareSTGNN + Physics)",
+      "family": "Graph neural network",
+      "notes": "Wind-aligned GATv2(edge_dim) + per-node Transformer + residual-over-IDW head + advection/diffusion loss",
+      "rmse": 28.1222,
+      "mae": 22.1717,
+      "r2": -0.1442,
+      "mape": 40.1988,
+      "bias": -4.9767,
+      "pearson_r": 0.1926,
+      "category_acc": 0.4807,
+      "hourly_rmse": 32.0085,
+      "hourly_r2": 0.2951,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.949,
+          "mae": 11.5228,
+          "r2": -0.347,
+          "mape": 55.4164,
+          "bias": -2.2765,
+          "pearson_r": -0.0124
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 29.5585,
+          "mae": 22.5637,
+          "r2": -0.1402,
+          "mape": 40.0784,
+          "bias": -6.2253,
+          "pearson_r": 0.1948
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 9.8153,
+          "mae": 7.458,
+          "r2": -0.2725,
+          "mape": 43.3574,
+          "bias": -1.9974,
+          "pearson_r": 0.0148
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 28.1222,
+          "mae": 22.1717,
+          "r2": -0.1442,
+          "mape": 40.1988,
+          "bias": -4.9767,
+          "pearson_r": 0.1926,
+          "category_acc": 0.4807,
+          "within_one_category": 0.9837
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 16.1582,
+          "mae": 11.5032,
+          "r2": 0.1056,
+          "mape": 52.5093,
+          "bias": -2.1417,
+          "pearson_r": 0.427
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 32.3622,
+          "mae": 22.6541,
+          "r2": 0.3102,
+          "mape": 40.9175,
+          "bias": -6.1527,
+          "pearson_r": 0.5878
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 12.4558,
+          "mae": 7.5361,
+          "r2": 0.4528,
+          "mape": 42.2385,
+          "bias": -1.9521,
+          "pearson_r": 0.6858
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 32.0085,
+          "mae": 22.704,
+          "r2": 0.2951,
+          "mape": 40.2915,
+          "bias": -5.5013,
+          "pearson_r": 0.5725,
+          "category_acc": 0.5814,
+          "within_one_category": 0.9795
+        }
+      },
+      "seconds": 0.0,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 29.4801,
+          "mae": 27.859,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 17.8212,
+          "mae": 15.259,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 15.4541,
+          "mae": 11.3847,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 28.6597,
+          "mae": 25.9295,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 10.9165,
+          "mae": 8.1368,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 22.9315,
+          "mae": 20.2782,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 8.3163,
+          "mae": 6.4028,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 31.5165,
+          "mae": 26.9887,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 51.2575,
+          "mae": 45.268,
+          "n_days": 139
+        }
+      ]
+    },
+    {
+      "id": "ensemble",
+      "model": "Ensemble (Ours + LightGBM + Kriging)",
+      "family": "Ensemble",
+      "notes": "Equal-weight average of three different model families",
+      "rmse": 25.9139,
+      "mae": 20.7541,
+      "r2": 0.0284,
+      "mape": 39.4239,
+      "bias": -2.9656,
+      "pearson_r": 0.2952,
+      "category_acc": 0.4979,
+      "hourly_rmse": 29.8443,
+      "hourly_r2": 0.3872,
+      "daily_real": {
+        "pm25": {
+          "n": 1169,
+          "rmse": 14.376,
+          "mae": 11.049,
+          "r2": -0.2457,
+          "mape": 56.1777,
+          "bias": -0.9505,
+          "pearson_r": 0.0249
+        },
+        "pm10": {
+          "n": 1345,
+          "rmse": 27.5652,
+          "mae": 21.211,
+          "r2": 0.0084,
+          "mape": 39.4059,
+          "bias": -3.9394,
+          "pearson_r": 0.2758
+        },
+        "no2": {
+          "n": 1349,
+          "rmse": 10.0155,
+          "mae": 7.4397,
+          "r2": -0.3249,
+          "mape": 46.7701,
+          "bias": -0.6686,
+          "pearson_r": -0.194
+        },
+        "aqi": {
+          "n": 1165,
+          "rmse": 25.9139,
+          "mae": 20.7541,
+          "r2": 0.0284,
+          "mape": 39.4239,
+          "bias": -2.9656,
+          "pearson_r": 0.2952,
+          "category_acc": 0.4979,
+          "within_one_category": 0.9974
+        }
+      },
+      "hourly": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 15.5335,
+          "mae": 11.0487,
+          "r2": 0.1734,
+          "mape": 53.1007,
+          "bias": -0.8158,
+          "pearson_r": 0.4658
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 30.4441,
+          "mae": 21.3667,
+          "r2": 0.3895,
+          "mape": 40.6232,
+          "bias": -3.8668,
+          "pearson_r": 0.6329
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 12.5448,
+          "mae": 7.5571,
+          "r2": 0.4449,
+          "mape": 44.8922,
+          "bias": -0.6233,
+          "pearson_r": 0.6715
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 29.8443,
+          "mae": 20.9528,
+          "r2": 0.3872,
+          "mape": 38.5389,
+          "bias": -3.9301,
+          "pearson_r": 0.6315,
+          "category_acc": 0.6049,
+          "within_one_category": 0.9874
+        }
+      },
+      "seconds": 0.0,
+      "folds": [
+        {
+          "held_out_station": "blr_city_railway",
+          "name": "City Railway Station",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_hebbal",
+          "name": "Hebbal (Veterinary College)",
+          "rmse": 31.7085,
+          "mae": 30.0921,
+          "n_days": 135
+        },
+        {
+          "held_out_station": "blr_jayanagar",
+          "name": "Jayanagar 5th Block",
+          "rmse": 17.1455,
+          "mae": 14.8383,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_jigani",
+          "name": "Jigani Industrial Area",
+          "rmse": 15.8391,
+          "mae": 12.4441,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_kasturinagar",
+          "name": "Kasturi Nagar (RTO)",
+          "rmse": 24.0207,
+          "mae": 21.1531,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_mysore_road",
+          "name": "Mysore Road (KAVIKA)",
+          "rmse": 14.9905,
+          "mae": 12.559,
+          "n_days": 137
+        },
+        {
+          "held_out_station": "blr_nimhans",
+          "name": "NIMHANS",
+          "rmse": 18.111,
+          "mae": 15.3217,
+          "n_days": 143
+        },
+        {
+          "held_out_station": "blr_peenya_nttf",
+          "name": "Peenya Industrial Area (NTTF)",
+          "rmse": 10.687,
+          "mae": 8.0398,
+          "n_days": 30
+        },
+        {
+          "held_out_station": "blr_rvce",
+          "name": "RVCE Mailasandra (Kengeri)",
+          "rmse": 30.8898,
+          "mae": 26.3671,
+          "n_days": 146
+        },
+        {
+          "held_out_station": "blr_saneguravahalli",
+          "name": "Saneguravahalli (Nisarga Bhavan)",
+          "rmse": null,
+          "mae": null,
+          "n_days": 0
+        },
+        {
+          "held_out_station": "blr_silk_board",
+          "name": "Silk Board (HSR Layout)",
+          "rmse": 43.52,
+          "mae": 36.5942,
+          "n_days": 139
+        }
+      ]
+    }
+  ],
+  "forecast": {
+    "horizons": [
+      0,
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "target": "aqi",
+    "models": [
+      {
+        "id": "climatology",
+        "model": "Diurnal climatology",
+        "by_horizon": {
+          "0": {
+            "rmse": 40.8895,
+            "mae": 32.8191,
+            "r2": -0.1504,
+            "category_acc": 0.4179,
+            "pm25_rmse": 18.8857
+          },
+          "1": {
+            "rmse": 40.3728,
+            "mae": 32.4479,
+            "r2": -0.1624,
+            "category_acc": 0.4239,
+            "pm25_rmse": 18.7179
+          },
+          "3": {
+            "rmse": 40.9019,
+            "mae": 32.8329,
+            "r2": -0.1503,
+            "category_acc": 0.4176,
+            "pm25_rmse": 18.8914
+          },
+          "6": {
+            "rmse": 40.9152,
+            "mae": 32.8482,
+            "r2": -0.1503,
+            "category_acc": 0.4172,
+            "pm25_rmse": 18.8974
+          },
+          "12": {
+            "rmse": 40.9382,
+            "mae": 32.8709,
+            "r2": -0.1502,
+            "category_acc": 0.4167,
+            "pm25_rmse": 18.9088
+          },
+          "24": {
+            "rmse": 40.9867,
+            "mae": 32.9251,
+            "r2": -0.15,
+            "category_acc": 0.4153,
+            "pm25_rmse": 18.9302
+          }
+        }
+      },
+      {
+        "id": "idw_persist",
+        "model": "IDW persistence",
+        "by_horizon": {
+          "0": {
+            "rmse": 31.7473,
+            "mae": 22.3401,
+            "r2": 0.3065,
+            "category_acc": 0.5909,
+            "pm25_rmse": 16.0521
+          },
+          "1": {
+            "rmse": 33.2455,
+            "mae": 23.576,
+            "r2": 0.2118,
+            "category_acc": 0.5734,
+            "pm25_rmse": 16.6761
+          },
+          "3": {
+            "rmse": 39.1767,
+            "mae": 27.9371,
+            "r2": -0.0553,
+            "category_acc": 0.5101,
+            "pm25_rmse": 18.6972
+          },
+          "6": {
+            "rmse": 46.1468,
+            "mae": 34.0104,
+            "r2": -0.4633,
+            "category_acc": 0.4134,
+            "pm25_rmse": 21.2676
+          },
+          "12": {
+            "rmse": 51.72,
+            "mae": 39.1799,
+            "r2": -0.8358,
+            "category_acc": 0.3423,
+            "pm25_rmse": 22.8733
+          },
+          "24": {
+            "rmse": 40.1545,
+            "mae": 28.679,
+            "r2": -0.1038,
+            "category_acc": 0.495,
+            "pm25_rmse": 18.5477
+          }
+        }
+      },
+      {
+        "id": "lgbm_direct",
+        "model": "LightGBM (direct multi-horizon)",
+        "by_horizon": {
+          "0": {
+            "rmse": 30.3773,
+            "mae": 21.6627,
+            "r2": 0.3651,
+            "category_acc": 0.5852,
+            "pm25_rmse": 15.64
+          },
+          "1": {
+            "rmse": 31.2799,
+            "mae": 22.6574,
+            "r2": 0.3023,
+            "category_acc": 0.5747,
+            "pm25_rmse": 15.3377
+          },
+          "3": {
+            "rmse": 34.6651,
+            "mae": 25.1326,
+            "r2": 0.1738,
+            "category_acc": 0.5294,
+            "pm25_rmse": 16.2543
+          },
+          "6": {
+            "rmse": 36.598,
+            "mae": 27.0844,
+            "r2": 0.0796,
+            "category_acc": 0.5111,
+            "pm25_rmse": 16.6335
+          },
+          "12": {
+            "rmse": 37.4175,
+            "mae": 27.9339,
+            "r2": 0.0391,
+            "category_acc": 0.4853,
+            "pm25_rmse": 16.7763
+          },
+          "24": {
+            "rmse": 37.3198,
+            "mae": 27.4725,
+            "r2": 0.0466,
+            "category_acc": 0.4842,
+            "pm25_rmse": 17.0481
+          }
+        }
+      },
+      {
+        "id": "ours",
+        "model": "Ours (WindAwareSTGNN)",
+        "by_horizon": {
+          "0": {
+            "rmse": 32.0085,
+            "mae": 22.704,
+            "r2": 0.2951,
+            "category_acc": 0.5814,
+            "pm25_rmse": 16.1582
+          },
+          "1": {
+            "rmse": 33.375,
+            "mae": 24.3502,
+            "r2": 0.2057,
+            "category_acc": 0.5487,
+            "pm25_rmse": 16.3723
+          },
+          "3": {
+            "rmse": 37.6084,
+            "mae": 27.7624,
+            "r2": 0.0275,
+            "category_acc": 0.4949,
+            "pm25_rmse": 17.8675
+          },
+          "6": {
+            "rmse": 40.4339,
+            "mae": 30.7145,
+            "r2": -0.1234,
+            "category_acc": 0.4255,
+            "pm25_rmse": 18.7513
+          },
+          "12": {
+            "rmse": 43.4664,
+            "mae": 32.5299,
+            "r2": -0.2967,
+            "category_acc": 0.4128,
+            "pm25_rmse": 19.2046
+          },
+          "24": {
+            "rmse": 39.5542,
+            "mae": 28.7849,
+            "r2": -0.071,
+            "category_acc": 0.4826,
+            "pm25_rmse": 18.1334
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,880 @@
+{
+  "generated_at": "2026-12-04T18:03:26.075983+00:00",
+  "preset": "bengaluru",
+  "data_source": "kspcb_real_daily+cams_hourly_shape",
+  "num_nodes": 17525,
+  "num_edges": 63116,
+  "num_folds": 11,
+  "epochs_per_fold": 6,
+  "steps_per_epoch": 350,
+  "seq_len": 12,
+  "horizons": [
+    0,
+    1,
+    3,
+    6,
+    12,
+    24
+  ],
+  "train_times": 13983,
+  "eval_times": 1168,
+  "primary_target": "aqi",
+  "pooled": {
+    "rmse": 32.0085,
+    "mae": 22.704,
+    "r2": 0.2951,
+    "n": 9320,
+    "per_target_rmse": {
+      "pm25": 16.1582,
+      "pm10": 32.3622,
+      "no2": 12.4558,
+      "aqi": 32.0085
+    }
+  },
+  "pooled_full": {
+    "hourly": {
+      "h0": {
+        "pm25": {
+          "n": 9352,
+          "rmse": 16.1582,
+          "mae": 11.5032,
+          "r2": 0.1056,
+          "mape": 52.5093,
+          "bias": -2.1417,
+          "pearson_r": 0.427
+        },
+        "pm10": {
+          "n": 10760,
+          "rmse": 32.3622,
+          "mae": 22.6541,
+          "r2": 0.3102,
+          "mape": 40.9175,
+          "bias": -6.1527,
+          "pearson_r": 0.5878
+        },
+        "no2": {
+          "n": 10792,
+          "rmse": 12.4558,
+          "mae": 7.5361,
+          "r2": 0.4528,
+          "mape": 42.2385,
+          "bias": -1.9521,
+          "pearson_r": 0.6858
+        },
+        "aqi": {
+          "n": 9320,
+          "rmse": 32.0085,
+          "mae": 22.704,
+          "r2": 0.2951,
+          "mape": 40.2915,
+          "bias": -5.5013,
+          "pearson_r": 0.5725,
+          "category_acc": 0.5814,
+          "within_one_category": 0.9795
+        }
+      },
+      "h1": {
+        "pm25": {
+          "n": 9345,
+          "rmse": 16.3723,
+          "mae": 11.5841,
+          "r2": 0.0617,
+          "mape": 51.1167,
+          "bias": -3.2782,
+          "pearson_r": 0.3994
+        },
+        "pm10": {
+          "n": 10752,
+          "rmse": 34.368,
+          "mae": 25.0291,
+          "r2": 0.196,
+          "mape": 45.0973,
+          "bias": -9.162,
+          "pearson_r": 0.5267
+        },
+        "no2": {
+          "n": 10784,
+          "rmse": 12.9386,
+          "mae": 8.3377,
+          "r2": 0.3616,
+          "mape": 45.9052,
+          "bias": -2.5596,
+          "pearson_r": 0.6249
+        },
+        "aqi": {
+          "n": 9313,
+          "rmse": 33.375,
+          "mae": 24.3502,
+          "r2": 0.2057,
+          "mape": 43.2224,
+          "bias": -7.5,
+          "pearson_r": 0.5236,
+          "category_acc": 0.5487,
+          "within_one_category": 0.9756
+        }
+      },
+      "h3": {
+        "pm25": {
+          "n": 9345,
+          "rmse": 17.8675,
+          "mae": 12.8315,
+          "r2": -0.093,
+          "mape": 58.873,
+          "bias": -3.2442,
+          "pearson_r": 0.2353
+        },
+        "pm10": {
+          "n": 10752,
+          "rmse": 38.3381,
+          "mae": 28.2555,
+          "r2": 0.0325,
+          "mape": 55.0873,
+          "bias": -9.1593,
+          "pearson_r": 0.3853
+        },
+        "no2": {
+          "n": 10784,
+          "rmse": 16.0162,
+          "mae": 10.2083,
+          "r2": 0.0958,
+          "mape": 53.8185,
+          "bias": -3.2682,
+          "pearson_r": 0.3904
+        },
+        "aqi": {
+          "n": 9313,
+          "rmse": 37.6084,
+          "mae": 27.7624,
+          "r2": 0.0275,
+          "mape": 53.084,
+          "bias": -7.2847,
+          "pearson_r": 0.3699,
+          "category_acc": 0.4949,
+          "within_one_category": 0.9573
+        }
+      },
+      "h6": {
+        "pm25": {
+          "n": 9338,
+          "rmse": 18.7513,
+          "mae": 13.7809,
+          "r2": -0.2032,
+          "mape": 65.786,
+          "bias": -2.6695,
+          "pearson_r": 0.1093
+        },
+        "pm10": {
+          "n": 10744,
+          "rmse": 41.005,
+          "mae": 30.9341,
+          "r2": -0.1061,
+          "mape": 64.9224,
+          "bias": -7.3355,
+          "pearson_r": 0.2626
+        },
+        "no2": {
+          "n": 10776,
+          "rmse": 18.525,
+          "mae": 12.094,
+          "r2": -0.209,
+          "mape": 60.9776,
+          "bias": -4.2935,
+          "pearson_r": 0.0451
+        },
+        "aqi": {
+          "n": 9306,
+          "rmse": 40.4339,
+          "mae": 30.7145,
+          "r2": -0.1234,
+          "mape": 62.3811,
+          "bias": -5.8839,
+          "pearson_r": 0.2517,
+          "category_acc": 0.4255,
+          "within_one_category": 0.9421
+        }
+      },
+      "h12": {
+        "pm25": {
+          "n": 9324,
+          "rmse": 19.2046,
+          "mae": 13.971,
+          "r2": -0.2604,
+          "mape": 66.5124,
+          "bias": -2.83,
+          "pearson_r": 0.0315
+        },
+        "pm10": {
+          "n": 10728,
+          "rmse": 44.0177,
+          "mae": 32.6882,
+          "r2": -0.273,
+          "mape": 67.5713,
+          "bias": -8.8515,
+          "pearson_r": 0.1161
+        },
+        "no2": {
+          "n": 10760,
+          "rmse": 18.3215,
+          "mae": 12.2258,
+          "r2": -0.1814,
+          "mape": 64.0749,
+          "bias": -4.3672,
+          "pearson_r": 0.1708
+        },
+        "aqi": {
+          "n": 9292,
+          "rmse": 43.4664,
+          "mae": 32.5299,
+          "r2": -0.2967,
+          "mape": 65.2138,
+          "bias": -7.4898,
+          "pearson_r": 0.0934,
+          "category_acc": 0.4128,
+          "within_one_category": 0.9199
+        }
+      },
+      "h24": {
+        "pm25": {
+          "n": 9296,
+          "rmse": 18.1334,
+          "mae": 12.9007,
+          "r2": -0.121,
+          "mape": 59.3318,
+          "bias": -3.2622,
+          "pearson_r": 0.2002
+        },
+        "pm10": {
+          "n": 10696,
+          "rmse": 40.2188,
+          "mae": 29.1179,
+          "r2": -0.06,
+          "mape": 57.9973,
+          "bias": -9.1655,
+          "pearson_r": 0.2786
+        },
+        "no2": {
+          "n": 10728,
+          "rmse": 14.539,
+          "mae": 8.9309,
+          "r2": 0.257,
+          "mape": 50.6669,
+          "bias": -2.7802,
+          "pearson_r": 0.5464
+        },
+        "aqi": {
+          "n": 9264,
+          "rmse": 39.5542,
+          "mae": 28.7849,
+          "r2": -0.071,
+          "mape": 55.5234,
+          "bias": -8.1014,
+          "pearson_r": 0.2665,
+          "category_acc": 0.4826,
+          "within_one_category": 0.9509
+        }
+      }
+    },
+    "daily_real": {
+      "pm25": {
+        "n": 1169,
+        "rmse": 14.949,
+        "mae": 11.5228,
+        "r2": -0.347,
+        "mape": 55.4164,
+        "bias": -2.2765,
+        "pearson_r": -0.0124
+      },
+      "pm10": {
+        "n": 1345,
+        "rmse": 29.5585,
+        "mae": 22.5637,
+        "r2": -0.1402,
+        "mape": 40.0784,
+        "bias": -6.2253,
+        "pearson_r": 0.1948
+      },
+      "no2": {
+        "n": 1349,
+        "rmse": 9.8153,
+        "mae": 7.458,
+        "r2": -0.2725,
+        "mape": 43.3574,
+        "bias": -1.9974,
+        "pearson_r": 0.0148
+      },
+      "aqi": {
+        "n": 1165,
+        "rmse": 28.1222,
+        "mae": 22.1717,
+        "r2": -0.1442,
+        "mape": 40.1988,
+        "bias": -4.9767,
+        "pearson_r": 0.1926,
+        "category_acc": 0.4807,
+        "within_one_category": 0.9837
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "held_out_station": "blr_city_railway",
+      "name": "City Railway Station",
+      "source": "KSPCB",
+      "snap_m": 43.2,
+      "rmse": null,
+      "mae": null,
+      "r2": null,
+      "daily_real_aqi": {
+        "n": 0,
+        "rmse": null,
+        "mae": null,
+        "r2": null,
+        "mape": null,
+        "bias": null,
+        "pearson_r": null,
+        "category_acc": null,
+        "within_one_category": null
+      },
+      "daily_real_pm25": {
+        "n": 0,
+        "rmse": null,
+        "mae": null,
+        "r2": null,
+        "mape": null,
+        "bias": null,
+        "pearson_r": null
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": null,
+        "h1": null,
+        "h3": null,
+        "h6": null,
+        "h12": null,
+        "h24": null
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007333,
+        0.006599,
+        0.006225,
+        0.005662,
+        0.005351,
+        0.005051
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 2,
+      "held_out_station": "blr_hebbal",
+      "name": "Hebbal (Veterinary College)",
+      "source": "KSPCB",
+      "snap_m": 47.7,
+      "rmse": 30.7342,
+      "mae": 26.8267,
+      "r2": -1.1378,
+      "daily_real_aqi": {
+        "n": 135,
+        "rmse": 29.4801,
+        "mae": 27.859,
+        "r2": -2.2844,
+        "mape": 95.6004,
+        "bias": 26.9197,
+        "pearson_r": 0.6796,
+        "category_acc": 0.163,
+        "within_one_category": 1.0
+      },
+      "daily_real_pm25": {
+        "n": 135,
+        "rmse": 16.0761,
+        "mae": 15.3677,
+        "r2": -3.0112,
+        "mape": 174.2123,
+        "bias": 15.0765,
+        "pearson_r": 0.7383
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 30.734,
+        "h1": 31.462,
+        "h3": 33.963,
+        "h6": 35.769,
+        "h12": 34.884,
+        "h24": 33.241
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007343,
+        0.006741,
+        0.006284,
+        0.005666,
+        0.005366,
+        0.005065
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 3,
+      "held_out_station": "blr_jayanagar",
+      "name": "Jayanagar 5th Block",
+      "source": "KSPCB",
+      "snap_m": 90.5,
+      "rmse": 18.6933,
+      "mae": 14.9355,
+      "r2": 0.5653,
+      "daily_real_aqi": {
+        "n": 143,
+        "rmse": 17.8212,
+        "mae": 15.259,
+        "r2": 0.0544,
+        "mape": 36.0451,
+        "bias": 11.3712,
+        "pearson_r": 0.6893,
+        "category_acc": 0.5175,
+        "within_one_category": 1.0
+      },
+      "daily_real_pm25": {
+        "n": 144,
+        "rmse": 6.0223,
+        "mae": 4.4097,
+        "r2": 0.4858,
+        "mape": 18.0478,
+        "bias": -2.0229,
+        "pearson_r": 0.7374
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 18.693,
+        "h1": 21.068,
+        "h3": 28.499,
+        "h6": 36.955,
+        "h12": 42.319,
+        "h24": 30.025
+      },
+      "leakage_check": "passed",
+      "best_epoch": 2,
+      "train_loss_history": [
+        0.007629,
+        0.006785,
+        0.006345,
+        0.005754,
+        0.005423,
+        0.005141
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 4,
+      "held_out_station": "blr_jigani",
+      "name": "Jigani Industrial Area",
+      "source": "KSPCB",
+      "snap_m": 130.3,
+      "rmse": 15.999,
+      "mae": 10.6867,
+      "r2": 0.6559,
+      "daily_real_aqi": {
+        "n": 146,
+        "rmse": 15.4541,
+        "mae": 11.3847,
+        "r2": -0.4756,
+        "mape": 18.3826,
+        "bias": -2.171,
+        "pearson_r": 0.4004,
+        "category_acc": 0.774,
+        "within_one_category": 0.9932
+      },
+      "daily_real_pm25": {
+        "n": 146,
+        "rmse": 7.4444,
+        "mae": 5.8418,
+        "r2": -1.7876,
+        "mape": 23.2913,
+        "bias": -0.7597,
+        "pearson_r": 0.2016
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 15.999,
+        "h1": 19.052,
+        "h3": 25.758,
+        "h6": 30.034,
+        "h12": 30.326,
+        "h24": 27.698
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007429,
+        0.006643,
+        0.006323,
+        0.005785,
+        0.005452,
+        0.005173
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 5,
+      "held_out_station": "blr_kasturinagar",
+      "name": "Kasturi Nagar (RTO)",
+      "source": "KSPCB",
+      "snap_m": 42.6,
+      "rmse": 33.2978,
+      "mae": 27.8924,
+      "r2": -0.3343,
+      "daily_real_aqi": {
+        "n": 146,
+        "rmse": 28.6597,
+        "mae": 25.9295,
+        "r2": -21.2121,
+        "mape": 35.471,
+        "bias": -24.9979,
+        "pearson_r": 0.2235,
+        "category_acc": 0.3562,
+        "within_one_category": 1.0
+      },
+      "daily_real_pm25": {
+        "n": 146,
+        "rmse": 19.7788,
+        "mae": 18.6088,
+        "r2": -37.7409,
+        "mape": 51.1526,
+        "bias": -18.339,
+        "pearson_r": -0.0119
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 33.298,
+        "h1": 39.928,
+        "h3": 45.807,
+        "h6": 51.171,
+        "h12": 54.297,
+        "h24": 45.838
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007486,
+        0.006778,
+        0.00643,
+        0.005921,
+        0.005455,
+        0.005143
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 6,
+      "held_out_station": "blr_mysore_road",
+      "name": "Mysore Road (KAVIKA)",
+      "source": "KSPCB",
+      "snap_m": 43.7,
+      "rmse": 13.4382,
+      "mae": 9.7134,
+      "r2": 0.6975,
+      "daily_real_aqi": {
+        "n": 137,
+        "rmse": 10.9165,
+        "mae": 8.1368,
+        "r2": 0.5147,
+        "mape": 18.7314,
+        "bias": 1.2965,
+        "pearson_r": 0.7329,
+        "category_acc": 0.7591,
+        "within_one_category": 1.0
+      },
+      "daily_real_pm25": {
+        "n": 140,
+        "rmse": 11.9897,
+        "mae": 10.616,
+        "r2": -2.8961,
+        "mape": 76.994,
+        "bias": 10.1215,
+        "pearson_r": 0.5179
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 13.438,
+        "h1": 16.041,
+        "h3": 23.598,
+        "h6": 26.545,
+        "h12": 28.715,
+        "h24": 23.074
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007371,
+        0.006751,
+        0.006231,
+        0.005676,
+        0.005235,
+        0.00505
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 7,
+      "held_out_station": "blr_nimhans",
+      "name": "NIMHANS",
+      "source": "KSPCB",
+      "snap_m": 119.4,
+      "rmse": 23.0805,
+      "mae": 19.2866,
+      "r2": 0.0709,
+      "daily_real_aqi": {
+        "n": 143,
+        "rmse": 22.9315,
+        "mae": 20.2782,
+        "r2": -1.2479,
+        "mape": 51.3784,
+        "bias": 20.1619,
+        "pearson_r": 0.7688,
+        "category_acc": 0.3636,
+        "within_one_category": 0.993
+      },
+      "daily_real_pm25": {
+        "n": 143,
+        "rmse": 9.6695,
+        "mae": 7.5618,
+        "r2": -1.2722,
+        "mape": 50.2443,
+        "bias": 7.4518,
+        "pearson_r": 0.6481
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 23.081,
+        "h1": 25.572,
+        "h3": 29.767,
+        "h6": 32.515,
+        "h12": 30.476,
+        "h24": 28.609
+      },
+      "leakage_check": "passed",
+      "best_epoch": 6,
+      "train_loss_history": [
+        0.007588,
+        0.006887,
+        0.006498,
+        0.005963,
+        0.00545,
+        0.005323
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 8,
+      "held_out_station": "blr_peenya_nttf",
+      "name": "Peenya Industrial Area (NTTF)",
+      "source": "KSPCB",
+      "snap_m": 2.9,
+      "rmse": 17.6627,
+      "mae": 11.0413,
+      "r2": 0.606,
+      "daily_real_aqi": {
+        "n": 30,
+        "rmse": 8.3163,
+        "mae": 6.4028,
+        "r2": 0.0512,
+        "mape": 9.1259,
+        "bias": -2.4989,
+        "pearson_r": 0.4926,
+        "category_acc": 1.0,
+        "within_one_category": 1.0
+      },
+      "daily_real_pm25": {
+        "n": 30,
+        "rmse": 10.7229,
+        "mae": 7.469,
+        "r2": -1.4498,
+        "mape": 22.5794,
+        "bias": -4.62,
+        "pearson_r": -0.3206
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 17.663,
+        "h1": 21.711,
+        "h3": 25.969,
+        "h6": 28.137,
+        "h12": 28.746,
+        "h24": 29.045
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007487,
+        0.006665,
+        0.006288,
+        0.005705,
+        0.005263,
+        0.005114
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 9,
+      "held_out_station": "blr_rvce",
+      "name": "RVCE Mailasandra (Kengeri)",
+      "source": "KSPCB",
+      "snap_m": 103.1,
+      "rmse": 42.4577,
+      "mae": 30.3284,
+      "r2": 0.1625,
+      "daily_real_aqi": {
+        "n": 146,
+        "rmse": 31.5165,
+        "mae": 26.9887,
+        "r2": -1.3441,
+        "mape": 31.2882,
+        "bias": -26.702,
+        "pearson_r": 0.5854,
+        "category_acc": 0.5068,
+        "within_one_category": 0.9863
+      },
+      "daily_real_pm25": {
+        "n": 146,
+        "rmse": 23.1713,
+        "mae": 20.6287,
+        "r2": -2.7688,
+        "mape": 48.2766,
+        "bias": -20.6287,
+        "pearson_r": 0.4673
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 42.458,
+        "h1": 43.056,
+        "h3": 48.807,
+        "h6": 49.867,
+        "h12": 54.826,
+        "h24": 51.362
+      },
+      "leakage_check": "passed",
+      "best_epoch": 4,
+      "train_loss_history": [
+        0.007272,
+        0.006671,
+        0.006176,
+        0.005576,
+        0.005196,
+        0.004989
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 10,
+      "held_out_station": "blr_saneguravahalli",
+      "name": "Saneguravahalli (Nisarga Bhavan)",
+      "source": "KSPCB",
+      "snap_m": 82.3,
+      "rmse": null,
+      "mae": null,
+      "r2": null,
+      "daily_real_aqi": {
+        "n": 0,
+        "rmse": null,
+        "mae": null,
+        "r2": null,
+        "mape": null,
+        "bias": null,
+        "pearson_r": null,
+        "category_acc": null,
+        "within_one_category": null
+      },
+      "daily_real_pm25": {
+        "n": 0,
+        "rmse": null,
+        "mae": null,
+        "r2": null,
+        "mape": null,
+        "bias": null,
+        "pearson_r": null
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": null,
+        "h1": null,
+        "h3": null,
+        "h6": null,
+        "h12": null,
+        "h24": null
+      },
+      "leakage_check": "passed",
+      "best_epoch": 5,
+      "train_loss_history": [
+        0.007388,
+        0.006689,
+        0.006252,
+        0.005761,
+        0.005453,
+        0.005194
+      ],
+      "grads_finite": true
+    },
+    {
+      "fold": 11,
+      "held_out_station": "blr_silk_board",
+      "name": "Silk Board (HSR Layout)",
+      "source": "KSPCB",
+      "snap_m": 4.8,
+      "rmse": 56.4788,
+      "mae": 44.6932,
+      "r2": -0.2417,
+      "daily_real_aqi": {
+        "n": 139,
+        "rmse": 51.2575,
+        "mae": 45.268,
+        "r2": -1.8938,
+        "mape": 44.2686,
+        "bias": -44.4514,
+        "pearson_r": 0.5366,
+        "category_acc": 0.2806,
+        "within_one_category": 0.8921
+      },
+      "daily_real_pm25": {
+        "n": 139,
+        "rmse": 17.0877,
+        "mae": 9.9802,
+        "r2": -0.0383,
+        "mape": 27.2683,
+        "bias": -6.8273,
+        "pearson_r": 0.357
+      },
+      "hourly_rmse_by_horizon": {
+        "h0": 56.479,
+        "h1": 53.737,
+        "h3": 53.764,
+        "h6": 52.86,
+        "h12": 60.405,
+        "h24": 61.548
+      },
+      "leakage_check": "passed",
+      "best_epoch": 6,
+      "train_loss_history": [
+        0.006988,
+        0.006402,
+        0.006111,
+        0.005465,
+        0.005047,
+        0.005003
+      ],
+      "grads_finite": true
+    }
+  ],
+  "final_model": {
+    "checkpoint": "ml_core/checkpoints/best_model.pt",
+    "epoch_loss": [
+      0.007029637414296823,
+      0.006392544036664601,
+      0.006351183934602886,
+      0.005699334376757698,
+      0.005408506742345967,
+      0.005383034524108683
+    ],
+    "val_loss": [
+      0.010089238696188356,
+      0.008388074142082284,
+      0.00861637588532176,
+      0.007891717694777374,
+      0.007375908083243606,
+      0.007553407465456985
+    ],
+    "best_epoch": 5
+  },
+  "elapsed_s": 4423.4
+}
