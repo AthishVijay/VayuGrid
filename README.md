@@ -71,17 +71,19 @@ Open-Meteo wind / BLH    ──┘                 ▲ cached static OSM graph (
 Daily AQI at stations **never seen in training** (LOSO, last 20 % of 2 years, scored against real KSPCB
 measurements):
 
-| Model | RMSE ↓ | MAE ↓ | NAQI category accuracy |
-|---|---|---|---|
-| LightGBM | **25.45** | 20.71 | 46.8 % |
-| XGBoost | 25.60 | **20.58** | 51.4 % |
-| Ensemble (Ours + LightGBM + Kriging) | 25.91 | 20.75 | 49.8 % |
-| Ordinary Kriging | 26.93 | 21.43 | **53.5 %** |
-| **Ours (WindAwareSTGNN)** | 28.12 | 22.17 | 48.1 % |
-| IDW | 28.26 | 22.23 | 49.5 % |
-| LSTM / GRU / Transformer | 28.58 / 28.98 / 30.62 | — | — |
-| Static GCN / ST-GCN | 30.03 / 30.90 | — | — |
-| Persistence | 36.99 | 29.11 | 41.5 % |
+| Model | RMSE ↓ | MAE ↓ | NAQI category accuracy | R² ↑ |
+|---|---|---|---|---|
+| LightGBM | **25.45** | 20.71 | 46.8 % | 0.06 |
+| XGBoost | 25.60 | **20.58** | 51.4 % | 0.05 |
+| Ensemble (Ours + LightGBM + Kriging) | 25.91 | 20.75 | 49.8 % | 0.03 |
+| Ordinary Kriging | 26.93 | 21.43 | **53.5 %** | -0.05 |
+| **Ours (WindAwareSTGNN)** | 28.12 | 22.17 | 48.1 % | -0.14 |
+| IDW | 28.26 | 22.23 | 49.5 % | -0.16 |
+| LSTM / GRU / Transformer | 28.58 / 28.98 / 30.62 | — | — | -0.18 / -0.22 / -0.36 |
+| Static GCN / ST-GCN | 30.03 / 30.90 | — | — | -0.30 / -0.38 |
+| Persistence | 36.99 | 29.11 | 41.5 % | -0.98 |
+
+R² near or below zero means a model does no better than predicting the average of the test values. Treat the street-level estimates and the forecasts as experimental.
 
 With only 11 monitoring stations, gradient-boosted trees lead. The graph model beats IDW and every deep
 sequence and graph baseline. Most of the remaining error comes from per-site level offsets that no
